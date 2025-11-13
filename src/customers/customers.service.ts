@@ -1,37 +1,34 @@
-import { Injectable } from "@nestjs/common";
-import { UpsertDTO } from "./dto/upsert.dto";
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Customer } from './customer.entity';
 
 @Injectable()
 export class CustomersService {
-   private customers: Array<any>;
-   // método especial - ele é chamado na criação
-   constructor() {
-     this.customers = [
-        {
-            "id": 1,
-            "nome": "Félix",
-            "email": "felix@gmail.com",
-            "idade": 18
-        }
-     ]
-   }
 
-   get() {
-    return this.customers;
-   }
+  constructor(
+    @InjectRepository(Customer)
+    private readonly customerRepo: Repository<Customer>,
+  ) {}
 
-   create(customer: UpsertDTO) {
-     let id = 1;
-     if(this.customers.length != 0) {
-        id = this.customers[this.customers.length - 1].id + 1
-     }
-     this.customers.push({
-      "id": id,
-      ...customer
-     });
 
-     return {
-        "message": "Salvo com sucesso"
-     };
-   }
+  findAll() {
+    return this.customerRepo.find();
+  }
+
+
+  create(data: Partial<Customer>) {
+    const customer = this.customerRepo.create(data);
+    return this.customerRepo.save(customer);
+  }
+
+
+  update(id: number, data: Partial<Customer>) {
+    return this.customerRepo.update(id, data);
+  }
+
+
+  remove(id: number) {
+    return this.customerRepo.delete(id);
+  }
 }

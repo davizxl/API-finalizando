@@ -1,24 +1,32 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
-import { CustomersService } from "./customers.service";
-import { UpsertDTO } from "./dto/upsert.dto"
-// @ -> é um decorator
-// Eles são uma 
-// função (ou método) que modificam 
-// o comportamento de outra função passada, 
-// retornando uma nova função.
+import { Body, Controller, Get, Post, Put, Delete, Param } from '@nestjs/common';
+import { CustomersService } from './customers.service';
+
 @Controller('customers')
 export class CustomersController {
-    constructor(private readonly customersService: CustomersService) {}
-    
-    @Get()
-    showAll() {
-        return {
-            'customers': this.customersService.get()
-        }
-    }
 
-    @Post()
-    create(@Body() bodyCustomer: UpsertDTO) {
-        return this.customersService.create(bodyCustomer);
-    }
+  constructor(private readonly customersService: CustomersService) {}
+
+  
+  @Get()
+  findAll() {
+    return this.customersService.findAll();
+  }
+
+
+  @Post()
+  create(@Body() body) {
+    return this.customersService.create(body);
+  }
+
+
+  @Put(':id')
+  update(@Param('id') id: number, @Body() body) {
+    return this.customersService.update(id, body);
+  }
+
+
+  @Delete(':id')
+  remove(@Param('id') id: number) {
+    return this.customersService.remove(id);
+  }
 }

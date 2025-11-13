@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ProductsModule } from './products/products.module';
 import { CustomersModule } from './customers/customers.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
@@ -10,15 +9,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     TypeOrmModule.forRoot({
       type: 'mysql',
       host: 'localhost',
-      port: 3306, // padrão
+      port: 3306,
       username: 'root',
       password: '',
-      database: 'curso',
+      database: 'loja-senai',  
       autoLoadEntities: true,
-      synchronize: false,  // importante! false em produção
+      synchronize: false,
       logging: true,
     }),
-    ProductsModule, CustomersModule],
+    CustomersModule
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
